@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>San Valentín</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: #ffffff;
+      width: 90%;
+      max-width: 360px;
+      padding: 26px 22px;
+      border-radius: 22px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-frame {
+      position: relative;
+      padding: 10px;
+      border-radius: 20px;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          #ff6b81,
+          #ff6b81 10px,
+          #ffb6c1 10px,
+          #ffb6c1 20px
+        );
+      margin-bottom: 18px;
+    }
+
+    .photo-frame::before {
+      content: "💖 💕 💖 💕 💖";
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 18px;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      border-radius: 14px;
+      display: block;
+    }
+
+    h1 {
+      font-size: 20px;
+      color: #333;
+      margin-bottom: 18px;
+      line-height: 1.3;
+    }
+
+    .emoji {
+      font-size: 64px;
+      margin: 18px 0;
+    }
+
+    p {
+      font-size: 16px;
+      color: #555;
+      line-height: 1.4;
+    }
+
+    /* CONTENEDOR DE BOTONES */
+    .buttons {
+      position: relative;
+      height: 60px;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 14px 18px;
+      font-size: 16px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      position: absolute;
+      width: 45%;
+    }
+
+    .yes {
+      background: #e63946;
+      color: white;
+      left: 0;
+    }
+
+    .no {
+      background: #f1f1f1;
+      color: #555;
+      right: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="card">
+
+    <div class="photo-frame">
+      <img src="foto.jpg" alt="Nuestro momento">
+    </div>
+
+    <h1>
+      👑 Mi princesa,<br>
+      ¿le gustaría ser mi<br>
+      <strong>SAN VALENTÍN</strong>? ❤️
+    </h1>
+
+    <div class="buttons">
+      <button class="yes" onclick="respuestaSi()">Sí 💘</button>
+      <button class="no" id="noBtn"
+        onmouseover="moverNo()"
+        ontouchstart="moverNo()"
+        onclick="respuestaNo()"
+      >
+        No 🤍
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    function respuestaSi() {
+      document.getElementById("card").innerHTML = `
+        <div class="emoji">😊💖</div>
+        <h1>Me hizo muy feliz</h1>
+        <p>
+          Gracias por decir que sí 🥰<br><br>
+          <strong>Haga una captura</strong> de esta pantalla<br>
+          y envíemela por WhatsApp.
+        </p>
+      `;
+    }
+
+    function respuestaNo() {
+      document.getElementById("card").innerHTML = `
+        <div class="emoji">🥺💔</div>
+        <h1>¿Está segura, mi Anita?</h1>
+        <p>
+          Está bien, solo quería preguntarle con cariño 🤍
+        </p>
+      `;
+    }
+
+    function moverNo() {
+      const btn = document.getElementById("noBtn");
+      const container = document.querySelector(".buttons");
+
+      const maxX = container.clientWidth - btn.offsetWidth;
+      const maxY = container.clientHeight - btn.offsetHeight;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      btn.style.right = "auto";
+      btn.style.left = x + "px";
+      btn.style.top = y + "px";
+    }
+  </script>
+
+</body>
+</html>
